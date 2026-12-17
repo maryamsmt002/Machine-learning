@@ -2,235 +2,69 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sahulat — One App · Everyday Services</title>
 <style>
-  * { box-sizing: border-box; }
-  body { margin: 0; font-family: 'Segoe UI', Arial, sans-serif; background: #f4faf7; color: #102b22; }
-  header { background: #fff; border-bottom: 1px solid #d9efe6; padding: 14px 28px; display: flex; align-items: center; justify-content: space-between; }
-  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 20px; }
-  .brand span.dot { width: 34px; height: 34px; border-radius: 50%; background: #0b8a5f; color: #fff; display: inline-flex; align-items: center; justify-content: center; }
-  nav a { margin: 0 12px; text-decoration: none; color: #2b4a3f; font-size: 14px; font-weight: 600; cursor: pointer; }
-  .cta { background: #0b8a5f; color: #fff; padding: 9px 16px; border-radius: 20px; font-size: 13px; font-weight: 700; border: none; cursor: pointer; }
-
-  .hero { background: linear-gradient(135deg, #0b8a5f, #22b682); color: #fff; margin: 20px; border-radius: 18px; padding: 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; }
-  .hero h1 { margin: 0 0 10px; font-size: 26px; }
-  .hero p { margin: 0 0 16px; opacity: .95; max-width: 560px; font-size: 14px; line-height: 1.5; }
-  .hero button { background: #fff; color: #0b8a5f; border: none; padding: 10px 18px; border-radius: 20px; font-weight: 700; cursor: pointer; margin-right: 8px; }
-  .hero-side { background: rgba(255,255,255,.14); padding: 14px 18px; border-radius: 14px; min-width: 240px; font-size: 13px; }
-
-  .container { padding: 0 20px 40px; max-width: 1240px; margin: auto; }
-  .section-label { color: #0b8a5f; font-size: 12px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; margin-top: 20px; }
-  h2 { margin: 4px 0 6px; font-size: 24px; }
-  .sub { color: #557066; font-size: 13px; margin-bottom: 16px; }
-
-  .grid-services { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
-  .card { background: #fff; border: 1px solid #dceee6; border-radius: 14px; padding: 16px; box-shadow: 0 2px 8px rgba(11,138,95,.05); }
-  .card h3 { margin: 0 0 10px; font-size: 16px; }
-  .card ul { list-style: none; padding: 0; margin: 0; }
-  .card li { display: flex; justify-content: space-between; font-size: 13px; padding: 5px 0; border-bottom: 1px dashed #e8f3ee; }
-  .card li:last-child { border-bottom: none; }
-  .price { color: #557066; font-weight: 600; }
-
-  .assist-box { background: #fff; border: 1px solid #dceee6; border-radius: 16px; padding: 20px; margin-top: 12px; }
-  .quick-prompts { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
-  .prompt-btn { background: #eef8f3; border: 1px solid #cde9dc; padding: 8px 14px; border-radius: 20px; font-size: 13px; cursor: pointer; }
-  .prompt-btn:hover { background: #dff2e9; }
-  .chat-row { display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
-  input[type=text], select { padding: 10px 12px; border: 1px solid #c7dfd4; border-radius: 8px; font-size: 14px; flex: 1; min-width: 160px; }
-  .send-btn { background: #0b8a5f; color: #fff; border: none; padding: 10px 18px; border-radius: 8px; font-weight: 700; cursor: pointer; }
-  .reply-box { background: #f2fbf7; border: 1px solid #cde9dc; padding: 14px; border-radius: 10px; margin-top: 12px; white-space: pre-wrap; font-size: 14px; min-height: 50px; }
-
-  .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; margin-top: 16px; }
-  table { width: 100%; border-collapse: collapse; font-size: 13px; }
-  th, td { text-align: left; padding: 8px; border-bottom: 1px solid #e7f2ec; }
-  th { color: #0b8a5f; }
-  .badge { display: inline-block; background: #e3f6ec; color: #0b8a5f; padding: 2px 8px; border-radius: 10px; font-size: 11px; font-weight: 700; }
+  body { margin:0; font-family: Arial, sans-serif; background:#f4faf7; color:#102b22; }
+  header { background:#fff; border-bottom:1px solid #d9efe6; padding:14px 28px; display:flex; justify-content:space-between; align-items:center; }
+  .brand { font-weight:800; font-size:20px; color:#0b8a5f; }
+  .hero { background:linear-gradient(135deg,#0b8a5f,#22b682); color:#fff; margin:20px; border-radius:18px; padding:28px; }
+  .container { padding:0 20px 40px; max-width:1200px; margin:auto; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; }
+  .card { background:#fff; border:1px solid #dceee6; border-radius:14px; padding:16px; }
+  .card h3 { margin:0 0 10px; }
+  .card ul { padding:0; margin:0; }
+  .card li { display:flex; justify-content:space-between; font-size:13px; padding:4px 0; border-bottom:1px dashed #e8f3ee; list-style:none; }
+  .assist { background:#fff; border:1px solid #dceee6; border-radius:16px; padding:20px; margin-top:12px; }
+  input { padding:10px; border:1px solid #c7dfd4; border-radius:8px; flex:1; }
+  button { background:#0b8a5f; color:#fff; border:none; padding:10px 16px; border-radius:8px; font-weight:700; cursor:pointer; }
+  .reply { background:#f2fbf7; border:1px solid #cde9dc; padding:14px; border-radius:10px; margin-top:12px; white-space:pre-wrap; }
+  .prompts { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px; }
+  .prompts button { background:#eef8f3; color:#0b8a5f; border:1px solid #cde9dc; font-size:12px; }
 </style>
 </head>
 <body>
-
-<header>
-  <div class="brand"><span class="dot">S</span> Sahulat <small style="font-weight:400;font-size:11px;color:#6c887d;">ONE APP · EVERYDAY SERVICES</small></div>
-  <nav>
-    <a href="#services">Services</a>
-    <a href="#assistant">Assistant</a>
-    <a href="#supervisor">Supervisor</a>
-    <a href="#dashboard">Dashboard</a>
-  </nav>
-  <button class="cta" onclick="document.getElementById('assistant').scrollIntoView({behavior:'smooth'})">+ Ask Sahulat</button>
-</header>
-
+<header><div class="brand">S Sahulat · One App Everyday Services</div></header>
 <div class="hero">
-  <div>
-    <h1>Sahulat Assist</h1>
-    <p>Refund, cancellation, payment ya naya booking: Sahulat Assist policy se jawab deta hai, booking check karta hai, ticket banata hai aur verified providers dhoondta hai. English ya Roman Urdu mein.</p>
-    <button onclick="document.getElementById('assistant').scrollIntoView({behavior:'smooth'})">Chat shuru karein</button>
-    <button onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">Services dekhein →</button>
-  </div>
-  <div class="hero-side">
-    <div><strong>Booking check</strong> · 8,073 bookings</div>
-    <div style="margin-top:8px;"><strong>Smart tickets</strong> · Category + priority, supervisor approves</div>
-    <div style="margin-top:8px;"><strong>Find providers</strong> · Verified, top-rated, with free slots</div>
-  </div>
+  <h1>Sahulat Assist</h1>
+  <p>Refund, cancellation, payment ya naya booking: Sahulat Assist policy se jawab deta hai, booking check karta hai, ticket banata hai aur verified providers dhoondta hai.</p>
 </div>
-
 <div class="container">
-  <div id="services">
-    <div class="section-label">Services</div>
-    <h2>Everything your home needs</h2>
-    <div class="sub">17 services across Karachi · price ranges from the Sahulat catalogue (services.csv)</div>
-    <div id="servicesGrid" class="grid-services">Loading services...</div>
-  </div>
+  <h2>Everything your home needs</h2>
+  <div id="services" class="grid">Loading services...</div>
 
-  <div id="assistant" style="margin-top:28px;">
-    <div class="section-label">AI Assistant</div>
-    <h2>Ask Sahulat Assist</h2>
-    <div class="sub">English ya Roman Urdu mein poochein, ya koi quick prompt dabayein.</div>
-    <div class="assist-box">
-      <div class="quick-prompts">
-        <button class="prompt-btn" onclick="askQuick('Refund policy for B003628 - kaam adhoora chhor diya')">Refund policy</button>
-        <button class="prompt-btn" onclick="askQuick('Can I cancel booking B004250?')">Cancel fee?</button>
-        <button class="prompt-btn" onclick="askQuick('My plumber booking B001995 was for today 3pm and nobody came.')">Provider nahi aaya</button>
-        <button class="prompt-btn" onclick="askQuick('Do you have a female math tutor in Gulshan for grade 9?')">Book electrician / tutor</button>
-        <button class="prompt-btn" onclick="askQuick('My electricity bill payment for B004409 failed but money was deducted.')">Payment failed</button>
-        <button class="prompt-btn" onclick="askQuick('I was charged more than the quoted price for booking B003156.')">Overcharged</button>
-      </div>
-      <div class="chat-row">
-        <input type="text" id="chatInput" placeholder="Type your request e.g. refund for B003628 or booking B000042...">
-        <input type="text" id="bookingInput" placeholder="Booking ID (optional) e.g. B003628" style="max-width:190px;">
-        <button class="send-btn" onclick="sendMessage()">Send</button>
-      </div>
-      <div id="replyBox" class="reply-box">Ask a question or choose a quick prompt above.</div>
+  <h2 style="margin-top:28px;">Ask Sahulat Assist</h2>
+  <div class="assist">
+    <div class="prompts">
+      <button onclick="quick('Refund policy for B003628')">Refund policy</button>
+      <button onclick="quick('My plumber booking B001995 was for today 3pm and nobody came.')">Provider nahi aaya</button>
+      <button onclick="quick('My electricity bill payment for B004409 failed but money was deducted.')">Payment failed</button>
+      <button onclick="quick('I was charged more than the quoted price for booking B003156.')">Overcharged</button>
     </div>
-  </div>
-
-  <div id="supervisor" class="two-col">
-    <div class="card">
-      <h3>Booking check</h3>
-      <div class="chat-row">
-        <input type="text" id="lookupId" placeholder="Enter Booking ID e.g. B000042 / B000383">
-        <button class="send-btn" onclick="lookupBooking()">Check</button>
-      </div>
-      <div id="lookupOut" class="reply-box" style="margin-top:10px;">Enter a Booking ID to check status, payment & refund eligibility.</div>
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+      <input id="msg" placeholder="Type your request e.g. refund for B003628">
+      <input id="bid" placeholder="Booking ID (optional)" style="max-width:180px;">
+      <button onclick="send()">Send</button>
     </div>
-
-    <div class="card">
-      <h3>Find providers</h3>
-      <div class="chat-row">
-        <select id="provService">
-          <option value="">All services</option>
-          <option value="S001">AC Repair</option>
-          <option value="S002">Electrician</option>
-          <option value="S003">Plumber</option>
-          <option value="S004">Deep Cleaning</option>
-          <option value="S007">GP Consultation</option>
-          <option value="S015">Home Tutor (Math)</option>
-        </select>
-        <input type="text" id="provArea" placeholder="Area e.g. DHA, Clifton, Gulshan-e-Iqbal">
-        <button class="send-btn" onclick="searchProviders()">Search</button>
-      </div>
-      <div id="provOut" style="margin-top:10px;"></div>
-    </div>
-  </div>
-
-  <div id="dashboard" class="two-col">
-    <div class="card">
-      <h3>Smart tickets</h3>
-      <button class="send-btn" onclick="loadTickets()">Refresh tickets</button>
-      <div id="ticketsOut" style="margin-top:10px;max-height:220px;overflow:auto;"></div>
-    </div>
-    <div class="card">
-      <h3>Conversation history</h3>
-      <button class="send-btn" onclick="loadHistory()">Refresh history</button>
-      <div id="historyOut" style="margin-top:10px;max-height:220px;overflow:auto;"></div>
-    </div>
+    <div id="reply" class="reply">Ask a question above...</div>
   </div>
 </div>
-
 <script>
-async function loadServices() {
-  const res = await fetch('/api/services');
-  const data = await res.json();
-  const grid = document.getElementById('servicesGrid');
-  if (!data.categories || !Object.keys(data.categories).length) {
-    grid.innerHTML = '<div class="card">No services loaded.</div>';
-    return;
+fetch('/api/services').then(r=>r.json()).then(d=>{
+  const g = document.getElementById('services');
+  g.innerHTML = '';
+  for (const [cat, items] of Object.entries(d.categories||{})) {
+    g.innerHTML += `<div class="card"><h3>${cat}</h3><ul>${items.map(i=>`<li><span>${i.service_name}</span><span>PKR ${i.min_price_pkr} - ${i.max_price_pkr}</span></li>`).join('')}</ul></div>`;
   }
-  grid.innerHTML = '';
-  for (const [cat, items] of Object.entries(data.categories)) {
-    const card = document.createElement('div');
-    card.className = 'card';
-    card.innerHTML = `<h3>${cat} <span class="badge">${items.length} services</span></h3>
-      <ul>${items.map(i => `<li><span>${i.service_name}</span><span class="price">PKR ${i.min_price_pkr?.toLocaleString()} - ${i.max_price_pkr?.toLocaleString()}</span></li>`).join('')}</ul>`;
-    grid.appendChild(card);
-  }
+});
+function quick(t){ document.getElementById('msg').value = t; send(); }
+async function send() {
+  const msg = document.getElementById('msg').value;
+  const bid = document.getElementById('bid').value;
+  document.getElementById('reply').textContent = 'Thinking...';
+  const r = await fetch('/api/assistant', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:msg, booking_id:bid||null})});
+  const d = await r.json();
+  document.getElementById('reply').textContent = d.reply || JSON.stringify(d,null,2);
 }
-
-function askQuick(msg) {
-  document.getElementById('chatInput').value = msg;
-  sendMessage();
-}
-
-async function sendMessage() {
-  const msg = document.getElementById('chatInput').value.trim();
-  const bid = document.getElementById('bookingInput').value.trim();
-  if (!msg && !bid) return;
-  const box = document.getElementById('replyBox');
-  box.textContent = 'Thinking...';
-  const res = await fetch('/api/assistant', {
-    method: 'POST',
-    headers: {'Content-Type': 'application/json'},
-    body: JSON.stringify({message: msg, booking_id: bid || null})
-  });
-  const data = await res.json();
-  box.textContent = data.reply || JSON.stringify(data, null, 2);
-}
-
-async function lookupBooking() {
-  const id = document.getElementById('lookupId').value.trim();
-  const out = document.getElementById('lookupOut');
-  if (!id) return;
-  out.textContent = 'Checking...';
-  const res = await fetch(`/lookup/${encodeURIComponent(id)}`);
-  const data = await res.json();
-  out.textContent = JSON.stringify(data, null, 2);
-}
-
-async function searchProviders() {
-  const sid = document.getElementById('provService').value;
-  const area = document.getElementById('provArea').value.trim();
-  const res = await fetch(`/api/providers/search?service_id=${encodeURIComponent(sid)}&area=${encodeURIComponent(area)}`);
-  const data = await res.json();
-  const out = document.getElementById('provOut');
-  if (!data.providers || !data.providers.length) {
-    out.innerHTML = '<div class="sub">No matching providers found.</div>';
-    return;
-  }
-  out.innerHTML = `<table><tr><th>Provider</th><th>Service</th><th>Rating</th><th>Verified</th></tr>` +
-    data.providers.map(p => `<tr><td>${p.provider_name} (${p.provider_id})</td><td>${p.service_name || ''}</td><td>${p.rating_avg ?? '-'}</td><td>${p.verified ? '✅' : '—'}</td></tr>`).join('') +
-    `</table>`;
-}
-
-async function loadTickets() {
-  const res = await fetch('/api/tickets');
-  const data = await res.json();
-  const out = document.getElementById('ticketsOut');
-  if (!data.tickets.length) { out.innerHTML = '<div class="sub">No tickets yet. Ask the assistant to create one.</div>'; return; }
-  out.innerHTML = `<table><tr><th>ID</th><th>Booking</th><th>Priority</th><th>Action</th></tr>` +
-    data.tickets.map(t => `<tr><td>${t.ticket_id}</td><td>${t.booking_id || '-'}</td><td>${t.priority}</td><td>${t.suggested_action || ''}</td></tr>`).join('') + `</table>`;
-}
-
-async function loadHistory() {
-  const res = await fetch('/api/history');
-  const data = await res.json();
-  const out = document.getElementById('historyOut');
-  if (!data.history.length) { out.innerHTML = '<div class="sub">No history yet.</div>'; return; }
-  out.innerHTML = `<table><tr><th>Time</th><th>Role</th><th>Text</th></tr>` +
-    data.history.slice(-20).map(h => `<tr><td>${h.timestamp.slice(11,19)}</td><td>${h.role}</td><td>${String(h.text).slice(0,80)}</td></tr>`).join('') + `</table>`;
-}
-
-loadServices();
 </script>
 </body>
 </html>

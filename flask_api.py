@@ -29,13 +29,10 @@ def api_services():
 @app.route("/api/assistant", methods=["POST"])
 def api_assistant():
     data = request.get_json(silent=True) or {}
-    text = data.get("message", "")
-    booking_id = data.get("booking_id") or None
-    customer_name = data.get("customer_name") or None
     res = se.handle_request(
-        transcript=text,
-        customer_name=customer_name,
-        booking_id=booking_id,
+        transcript=data.get("message", ""),
+        customer_name=data.get("customer_name") or None,
+        booking_id=data.get("booking_id") or None,
         session_id="web_ui",
         create_ticket=True,
     )
@@ -92,7 +89,6 @@ def api_faq():
     q = request.args.get("q", "").strip()
     return jsonify({"query": q, "matches": se.search_faq(q)})
 
-# Keep earlier endpoints
 @app.route("/health")
 def health():
     return jsonify({
@@ -148,4 +144,4 @@ def predict_fraud():
     return jsonify(res)
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000, debug=True)
+    app.run(host="0.0.0.0", port=5000, debug=False)
