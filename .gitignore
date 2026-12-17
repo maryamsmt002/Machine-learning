@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+data_store/
+audio_output/
+*.joblib
+.env
+.DS_Store
