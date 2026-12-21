@@ -1,6 +1,9 @@
+import os
+import uuid
 import pandas as pd
-from flask import Flask, request, jsonify, render_template
+from flask import Flask, request, jsonify, render_template, send_file
 import support_engine as se
+import voice_utils
 
 app = Flask(__name__)
 
@@ -44,11 +47,29 @@ def api_assistant():
         "review_analysis": res["review_analysis"],
     })
 
+@app.route("/api/transcribe", methods=["POST"])
+def api_transcribe():
+    if "audio" not in request.files:
+        return jsonify({"error": "No audio file"}), 400
+    f = request.files["audio"]
+    os.makedirs("audio_output", exist_ok=True)
+    path = os.path.join("audio_output", f"upload_{uuid.uuid4().hex[:8]}.webm")
+    f.save(path)
+    res = voice_utils.transcribe_audio(path, model_size="base")
+    return jsonify({"text": res.get("text", ""), "error": res.get("error")})
+
+@app.route("/api/speak", methods=["POST"])
+def api_speak():
+    data = request.get_json(silent=True) or {}
+    out_path, err = voice_utils.text_to_speech(data.get("text", ""), lang=data.get("lang", "en"))
+    if err or not out_path:
+        return jsonify({"error": err or "TTS failed"}), 500
+    return send_file(out_path, mimetype="audio/mpeg")
+
 @app.route("/api/providers/search")
 def api_providers_search():
     sid = request.args.get("service_id", "").strip()
     area = request.args.get("area", "").strip()
-    verified_only = request.args.get("verified", "").lower() in ("1", "true", "yes")
     if se.providers_df.empty:
         return jsonify({"count": 0, "providers": []})
     df = se.providers_df.copy()
@@ -56,8 +77,6 @@ def api_providers_search():
         df = df[df["service_id"] == sid]
     if area:
         df = df[df["areas_list"].apply(lambda xs: area in xs)]
-    if verified_only:
-        df = df[df["verified"]]
     df = df.sort_values("rating_avg", ascending=False).head(10)
     rows = []
     for r in df.itertuples(index=False):
@@ -67,12 +86,8 @@ def api_providers_search():
             "provider_name": r.provider_name,
             "service_id": r.service_id,
             "service_name": getattr(r, "service_name", None) or se.SERVICE_NAME.get(str(r.service_id)),
-            "category": r.category,
-            "areas_served": r.areas_list,
             "rating_avg": float(r.rating_avg) if pd.notna(r.rating_avg) else None,
-            "years_experience": int(r.years_experience) if pd.notna(r.years_experience) else None,
             "verified": bool(r.verified),
-            "slots": se.AVAILABILITY_MAP.get(pid, [])[:5],
         })
     return jsonify({"count": len(rows), "providers": rows})
 
@@ -84,11 +99,6 @@ def api_tickets():
 def api_history():
     return jsonify({"history": se.get_conversation_history(100)})
 
-@app.route("/api/faq")
-def api_faq():
-    q = request.args.get("q", "").strip()
-    return jsonify({"query": q, "matches": se.search_faq(q)})
-
 @app.route("/health")
 def health():
     return jsonify({
@@ -98,7 +108,6 @@ def health():
             "bookings": len(se.bookings_df),
             "payments": len(se.payments_df),
             "reviews": len(se.reviews_df),
-            "lookup_rows": len(se.lookup_df),
         },
         "model_loaded": se.FRAUD_BUNDLE is not None,
     })
@@ -114,23 +123,6 @@ def lookup(booking_id):
         "refund_guidance": se.get_refund_guidance(booking_id, ""),
         "fraud_check": se.predict_fraud_for_booking(booking_id),
     })
-
-@app.route("/requests")
-def requests_list():
-    req = se.DATA.get("customer_requests.xlsx", pd.DataFrame())
-    if req.empty:
-        return jsonify({"count": 0, "requests": []})
-    out = []
-    for _, r in req.iterrows():
-        res = se.handle_request(
-            transcript=r.get("Message", ""),
-            customer_name=r.get("Customer Name"),
-            booking_id=r.get("Booking ID"),
-            session_id="rest_triage",
-            create_ticket=False,
-        )
-        out.append(res["triage"])
-    return jsonify({"count": len(out), "requests": out})
 
 @app.route("/predict_fraud", methods=["POST"])
 def predict_fraud():
